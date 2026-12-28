@@ -78,24 +78,23 @@
     {
       "id": "drywash",
       "name": "DRY WASH",
-      "subtitle": "Laundry Booking & Operations Platform (v2.0.0)",
+      "subtitle": "Laundry Booking & Operations App",
       "repo_url": "https://github.com/nandan503/drywash",
       "changelog_url": "https://github.com/nandan503/drywash/blob/main/CHANGELOG.md",
-      "summary": "Full-stack laundry booking, live order tracking, GST invoicing, and admin operations platform built around a Sector 107, Noida business workflow.",
+      "summary": "Booking, order tracking, GST invoicing, and an admin panel built for a local laundry business in Sector 107, Noida.",
       "decisions": [
-        "Shipped compiled React 19/Vite/TypeScript SPA (frontend/dist/) directly via Flask so Python hosts deploy without a separate Node build step (v2.0.0).",
-        "Removed fabricated customer testimonials and invented 4.9/5 ratings to keep landing copy strictly factual (v2.0.0).",
-        "Added explicit Flask /fonts/<path:filename> route so self-hosted fonts serve 200 OK text/css instead of falling back to text/html (v2.0.0).",
-        "Locked one-time SUPER_ADMIN initialization (/owner/register) to HTTP 403 once set, paired with Argon2id hashing, RBAC, CSRF, and rate limiting (v1.0.0).",
-        "Used SQLite (dev) + PostgreSQL (prod) migrations (001\u2013003), SSE order tracking with polling fallback, and pure-Python ISO QR SVG generation (v1.0.0\u2013v2.0.0)."
+        "Flask serves the compiled React 19 and TypeScript build directly so deployment needs only Python, with no separate Node step.",
+        "Added a dedicated Flask /fonts/ route after bundled CSS fonts came back as text/html instead of text/css.",
+        "One-time owner setup (/owner/register) locks with HTTP 403 once created, backed by Argon2id hashing, role checks, CSRF tokens, and rate limits.",
+        "Runs SQLite locally and PostgreSQL in production with three schema migrations, SSE order tracking (polling fallback), and SVG QR generation."
       ],
       "tech_stack": [
         "Python",
         "Flask",
         "React 19",
         "TypeScript",
-        "Tailwind CSS v4",
-        "SQLite/PostgreSQL",
+        "Tailwind CSS",
+        "SQLite / PostgreSQL",
         "pytest"
       ],
       "defense_verified": "pending"
@@ -103,19 +102,19 @@
     {
       "id": "apex-flow",
       "name": "Apex-Flow",
-      "subtitle": "Transport & Logistics Platform",
+      "subtitle": "Transport & Logistics App",
       "repo_url": "https://github.com/nandan503/Apex-Flow",
       "changelog_url": "https://github.com/nandan503/Apex-Flow/blob/main/.github/workflows/ci.yml",
-      "summary": "Transport and logistics web platform featuring automated ID generation, booking/tracking flows, CI security gates, and an 18-slide technical defense deck.",
+      "summary": "Logistics platform covering booking, ID generation, shipment tracking, and automated pull-request checks.",
       "decisions": [
-        "Structured CI with a fast PR gate covering syntax checks, Gitleaks secret scanning, and Semgrep SAST rules before merge.",
-        "Added render-observe.yml automated remediation workflow and CODEOWNERS/PR templates for safer iteration.",
-        "Documented limitations separately from future work in the defense guide with a red-team self-check and editable .pptx deck."
+        "Added a fast GitHub Actions gate that checks syntax, runs Gitleaks for leaked secrets, and runs Semgrep on every PR.",
+        "Set up render-observe.yml along with PR templates and CODEOWNERS to catch deployment issues earlier.",
+        "Wrote an 18-slide defense deck separating what works today from open limitations and future work."
       ],
       "tech_stack": [
         "Python",
         "Flask",
-        "HTML/CSS/JS",
+        "HTML / CSS / JS",
         "PLpgSQL",
         "GitHub Actions",
         "Semgrep",
@@ -126,13 +125,13 @@
     {
       "id": "error-logger",
       "name": "Python Error Logger",
-      "subtitle": "Exception Monitoring & Dashboard",
+      "subtitle": "Exception Monitoring Dashboard",
       "repo_url": "https://github.com/nandan503/Nandanprince-python",
       "changelog_url": "https://github.com/nandan503/Nandanprince-python",
-      "summary": "Python error-logging and exception-monitoring utility paired with a responsive Flask web dashboard, unit tests, and 1-click Render deployment config.",
+      "summary": "Lightweight Python logging package and Flask dashboard for catching, formatting, and reviewing runtime errors.",
       "decisions": [
-        "Separated logging primitives, decorators, and custom exceptions from the Flask web dashboard for clearer debugging.",
-        "Added Flask app and scenario unit tests alongside Procfile and render.yaml for repeatable cloud startup."
+        "Kept decorators, custom exceptions, and log formatting separate from the Flask dashboard so each part stays easy to read.",
+        "Included unit tests for the Flask routes and error scenarios, plus Procfile and render.yaml for Render hosting."
       ],
       "tech_stack": [
         "Python",
@@ -148,27 +147,27 @@
   "research_and_leadership": [
     {
       "title": "Software Development Intern \u2014 Aeon Market Research Pvt. Ltd.",
-      "role": "15 Jun 2026 \u2013 5 Aug 2026 (Okhla Phase II, New Delhi)",
-      "summary": "Completed 7-week summer internship (Certificate Ref: HR/COM/R/22/03/008); contributed to software development team across programming, debugging, and technical problem-solving.",
-      "status": "Verified certificate PDF"
+      "role": "Jun 2026 \u2013 Aug 2026 \u00b7 New Delhi",
+      "summary": "Seven-week on-site summer internship working with the software team on programming, debugging, and backend problem-solving.",
+      "status": "Okhla Phase II"
     },
     {
       "title": "NEXA Customer Buying Behaviour Survey",
-      "role": "Research Contributor",
-      "summary": "Created structured customer survey forms and response collection spreadsheets in Google Workspace.",
-      "status": "Drive record present"
+      "role": "Research Project",
+      "summary": "Designed customer questionnaire forms and organized survey responses in Google Workspace.",
+      "status": "Coursework"
     },
     {
       "title": "Academic Research Questionnaire",
       "role": "Student Researcher",
-      "summary": "Structured an academic questionnaire asset for coursework research.",
-      "status": "Drive record present"
+      "summary": "Put together a structured survey instrument for undergraduate research.",
+      "status": "Coursework"
     },
     {
-      "title": "Durga Puja Committee Coordination",
+      "title": "Durga Puja Committee",
       "role": "Committee Member",
-      "summary": "Coordinated member roster and logistics tracking via shared spreadsheet.",
-      "status": "Drive record present"
+      "summary": "Managed member rosters and event coordination logistics using shared spreadsheets.",
+      "status": "Community"
     }
   ],
   "certificates": [],
