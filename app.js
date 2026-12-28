@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function safeHref(url) {
     return typeof url === "string" && url.startsWith("https://") ? url : "";
   }
@@ -20,6 +22,39 @@
     a.textContent = label;
     if (className) a.className = className;
     return a;
+  }
+
+  function setupRevealObserver() {
+    const nodes = document.querySelectorAll(".reveal");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      nodes.forEach((n) => n.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    nodes.forEach((n) => observer.observe(n));
+  }
+
+  function setupCardSpotlights() {
+    if (reducedMotion) return;
+    document.querySelectorAll(".card").forEach((card) => {
+      if (card.dataset.spotlightBound === "1") return;
+      card.dataset.spotlightBound = "1";
+      card.addEventListener("pointermove", (ev) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${ev.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${ev.clientY - rect.top}px`);
+      });
+    });
   }
 
   function setupCopyButton(githubUrl) {
@@ -71,7 +106,7 @@
       payload: metrics,
     });
 
-    function show(index) {
+    function show(index, animate) {
       const item = items[index] || items[0];
       if (!item) {
         pathEl.textContent = "No items";
@@ -87,6 +122,12 @@
 
       pathEl.textContent = item.path;
       bodyEl.replaceChildren();
+
+      if (animate && !reducedMotion) {
+        bodyEl.classList.remove("swap-in");
+        void bodyEl.offsetWidth;
+        bodyEl.classList.add("swap-in");
+      }
 
       if (item.type === "project") {
         const p = item.payload;
@@ -153,11 +194,11 @@
       const btn = el("button", "tab-btn", item.label);
       btn.type = "button";
       btn.setAttribute("role", "tab");
-      btn.addEventListener("click", () => show(idx));
+      btn.addEventListener("click", () => show(idx, true));
       tabsEl.appendChild(btn);
     });
 
-    show(0);
+    show(0, false);
   }
 
   function render(data) {
@@ -208,8 +249,9 @@
     if (!projects.length) {
       projectList.appendChild(el("p", "empty-state", "No projects published yet."));
     } else {
-      projects.forEach((p) => {
-        const card = el("article", "card");
+      projects.forEach((p, idx) => {
+        const card = el("article", "card reveal");
+        card.style.setProperty("--reveal-delay", `${Math.min(idx * 0.08, 0.24)}s`);
         const head = el("div", "card-head");
         head.appendChild(el("h3", "", p.name || "Project"));
         const defense = p.defense_verified === "verified" ? "verified" : "pending";
@@ -276,8 +318,9 @@
 
     const stagesWrap = document.getElementById("roadmap-stages");
     stagesWrap.replaceChildren();
-    (Array.isArray(roadmap.stages) ? roadmap.stages : []).forEach((s) => {
-      const card = el("article", "card");
+    (Array.isArray(roadmap.stages) ? roadmap.stages : []).forEach((s, idx) => {
+      const card = el("article", "card reveal");
+      card.style.setProperty("--reveal-delay", `${Math.min(idx * 0.08, 0.24)}s`);
       card.appendChild(el("h3", "", `${s.level || ""} — ${s.label || ""}`));
       const ul = el("ul", "bullet-list");
       (Array.isArray(s.topics) ? s.topics : []).forEach((t) => ul.appendChild(el("li", "", t)));
@@ -327,8 +370,9 @@
     if (!research.length) {
       researchList.appendChild(el("p", "empty-state", "No verified research or leadership entries yet."));
     } else {
-      research.forEach((r) => {
-        const card = el("article", "card");
+      research.forEach((r, idx) => {
+        const card = el("article", "card reveal");
+        card.style.setProperty("--reveal-delay", `${Math.min(idx * 0.06, 0.24)}s`);
         card.appendChild(el("h3", "", r.title || ""));
         card.appendChild(el("p", "subtitle", `${r.role || ""} · ${r.status || ""}`));
         card.appendChild(el("p", "", r.summary || ""));
@@ -340,6 +384,9 @@
     footerLinks.replaceChildren();
     if (safeHref(contact.github_url)) footerLinks.appendChild(linkEl(contact.github_url, "GitHub"));
     if (safeHref(contact.linkedin_url)) footerLinks.appendChild(linkEl(contact.linkedin_url, "LinkedIn"));
+
+    setupCardSpotlights();
+    setupRevealObserver();
   }
 
   fetch("./data/portfolio.json", { cache: "no-store" })
@@ -353,5 +400,6 @@
       if (bodyEl) {
         bodyEl.replaceChildren(el("p", "empty-state", "Portfolio data could not be loaded. Serve via HTTP or GitHub Pages."));
       }
+      setupRevealObserver();
     });
 })();
