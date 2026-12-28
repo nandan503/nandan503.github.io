@@ -547,6 +547,34 @@ code {
   text-align: right;
 }
 
+.meta-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-copy {
+  font-size: 0.86rem;
+  color: #dcd8ea;
+  line-height: 1.5;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  gap: 6px;
+}
+
+.note-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.82rem;
+}
+
 /* ── SCROLL REVEAL ── */
 .reveal {
   opacity: 0;
