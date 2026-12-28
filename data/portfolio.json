@@ -1,0 +1,245 @@
+{
+  "official_name": "Nandan Kumar",
+  "headline": "B.Tech CSE (3rd Year) | Python Backend & Web Systems | Delhi-NCR",
+  "tagline": "Building real-world Python/Flask and web systems while strengthening core fundamentals from scratch.",
+  "contact": {
+    "email": "nandanhimanshu89@gmail.com",
+    "location": "Delhi-NCR, India",
+    "github_url": "https://github.com/nandan503",
+    "portfolio_url": "https://nandan503.github.io",
+    "linkedin_url": "https://www.linkedin.com/in/nandan-kumar-yadav/"
+  },
+  "education": {
+    "degree": "B.Tech in Computer Science & Engineering",
+    "year": "3rd Year",
+    "college": "Gulzar Group of Institutes, Ludhiana",
+    "graduation_year": "Oct 2028",
+    "cgpa": "Grade: A+"
+  },
+  "roadmap": {
+    "track": "Python Backend -> Full-Stack Web -> Security & Reliability",
+    "current_level": "Level 0 (Baseline Pending)",
+    "stages": [
+      {
+        "level": "Level 0",
+        "label": "Absolute Basics",
+        "roadmap_url": "https://roadmap.sh/python",
+        "topics": [
+          "Python syntax & exceptions",
+          "Git branches & PRs",
+          "HTTP & status codes",
+          "Semantic HTML & Flexbox",
+          "Basic SQL CRUD"
+        ]
+      },
+      {
+        "level": "Level 1",
+        "label": "Intern-Ready Backend & Full-Stack",
+        "roadmap_url": "https://roadmap.sh/backend",
+        "topics": [
+          "Flask REST APIs",
+          "SQL joins & migrations",
+          "Sessions, Argon2id & CSRF",
+          "JavaScript fetch",
+          "pytest unit tests"
+        ]
+      },
+      {
+        "level": "Level 2",
+        "label": "Security, Reliability & Ops",
+        "roadmap_url": "https://roadmap.sh/devsecops",
+        "topics": [
+          "GitHub Actions CI",
+          "Semgrep & Gitleaks SAST",
+          "Structured logging & monitoring",
+          "OWASP Top 10",
+          "Production deployment"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "working_fundamentals": [
+      "Python (building fundamentals)",
+      "HTML5 & CSS3",
+      "Git & GitHub workflows",
+      "Structured documentation & research surveys"
+    ],
+    "used_in_projects": [
+      "Flask & REST/SSE APIs",
+      "SQLite & PostgreSQL",
+      "React 19, Vite, TypeScript, Tailwind CSS",
+      "Argon2id, RBAC, CSRF & Flask-Limiter",
+      "GitHub Actions, Semgrep & Gitleaks",
+      "pytest"
+    ]
+  },
+  "featured_projects": [
+    {
+      "id": "drywash",
+      "name": "DRY WASH",
+      "subtitle": "Laundry Booking & Operations Platform (v2.0.0)",
+      "repo_url": "https://github.com/nandan503/drywash",
+      "changelog_url": "https://github.com/nandan503/drywash/blob/main/CHANGELOG.md",
+      "summary": "Full-stack laundry booking, live order tracking, GST invoicing, and admin operations platform built around a Sector 107, Noida business workflow.",
+      "decisions": [
+        "Shipped compiled React 19/Vite/TypeScript SPA (frontend/dist/) directly via Flask so Python hosts deploy without a separate Node build step (v2.0.0).",
+        "Removed fabricated customer testimonials and invented 4.9/5 ratings to keep landing copy strictly factual (v2.0.0).",
+        "Added explicit Flask /fonts/<path:filename> route so self-hosted fonts serve 200 OK text/css instead of falling back to text/html (v2.0.0).",
+        "Locked one-time SUPER_ADMIN initialization (/owner/register) to HTTP 403 once set, paired with Argon2id hashing, RBAC, CSRF, and rate limiting (v1.0.0).",
+        "Used SQLite (dev) + PostgreSQL (prod) migrations (001\u2013003), SSE order tracking with polling fallback, and pure-Python ISO QR SVG generation (v1.0.0\u2013v2.0.0)."
+      ],
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "SQLite/PostgreSQL",
+        "pytest"
+      ],
+      "defense_verified": "pending"
+    },
+    {
+      "id": "apex-flow",
+      "name": "Apex-Flow",
+      "subtitle": "Transport & Logistics Platform",
+      "repo_url": "https://github.com/nandan503/Apex-Flow",
+      "changelog_url": "https://github.com/nandan503/Apex-Flow/blob/main/.github/workflows/ci.yml",
+      "summary": "Transport and logistics web platform featuring automated ID generation, booking/tracking flows, CI security gates, and an 18-slide technical defense deck.",
+      "decisions": [
+        "Structured CI with a fast PR gate covering syntax checks, Gitleaks secret scanning, and Semgrep SAST rules before merge.",
+        "Added render-observe.yml automated remediation workflow and CODEOWNERS/PR templates for safer iteration.",
+        "Documented limitations separately from future work in the defense guide with a red-team self-check and editable .pptx deck."
+      ],
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "HTML/CSS/JS",
+        "PLpgSQL",
+        "GitHub Actions",
+        "Semgrep",
+        "Gitleaks"
+      ],
+      "defense_verified": "pending"
+    },
+    {
+      "id": "error-logger",
+      "name": "Python Error Logger",
+      "subtitle": "Exception Monitoring & Dashboard",
+      "repo_url": "https://github.com/nandan503/Nandanprince-python",
+      "changelog_url": "https://github.com/nandan503/Nandanprince-python",
+      "summary": "Python error-logging and exception-monitoring utility paired with a responsive Flask web dashboard, unit tests, and 1-click Render deployment config.",
+      "decisions": [
+        "Separated logging primitives, decorators, and custom exceptions from the Flask web dashboard for clearer debugging.",
+        "Added Flask app and scenario unit tests alongside Procfile and render.yaml for repeatable cloud startup."
+      ],
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "CSS",
+        "pytest",
+        "Render"
+      ],
+      "defense_verified": "pending"
+    }
+  ],
+  "research_and_leadership": [
+    {
+      "title": "Software Development Intern \u2014 Aeon Market Research Pvt. Ltd.",
+      "role": "15 Jun 2026 \u2013 5 Aug 2026 (Okhla Phase II, New Delhi)",
+      "summary": "Completed 7-week summer internship (Certificate Ref: HR/COM/R/22/03/008); contributed to software development team across programming, debugging, and technical problem-solving.",
+      "status": "Verified certificate PDF"
+    },
+    {
+      "title": "NEXA Customer Buying Behaviour Survey",
+      "role": "Research Contributor",
+      "summary": "Created structured customer survey forms and response collection spreadsheets in Google Workspace.",
+      "status": "Drive record present"
+    },
+    {
+      "title": "Academic Research Questionnaire",
+      "role": "Student Researcher",
+      "summary": "Structured an academic questionnaire asset for coursework research.",
+      "status": "Drive record present"
+    },
+    {
+      "title": "Durga Puja Committee Coordination",
+      "role": "Committee Member",
+      "summary": "Coordinated member roster and logistics tracking via shared spreadsheet.",
+      "status": "Drive record present"
+    }
+  ],
+  "certificates": [],
+  "weekly_proofs": [],
+  "metrics": [
+    {
+      "name": "DRY WASH v2.0.0 Release & Verification",
+      "value": "v2.0.0 (tsc/vite build + 3 pytest passed)",
+      "target": "Explain all 5 architectural decisions cold",
+      "status": "documented",
+      "visibility": "public",
+      "defense_verified": "pending",
+      "evidence_url": "https://github.com/nandan503/drywash/blob/main/docs/RELEASES.md",
+      "last_verified": "2026-12-28",
+      "verification_method": "GitHub RELEASES.md & CHANGELOG.md check"
+    },
+    {
+      "name": "DRY WASH Security Controls Policy",
+      "value": "Argon2id, RBAC, CSRF, Rate-limit, /owner/register 403 lock",
+      "target": "Cold 2-min security defense",
+      "status": "documented",
+      "visibility": "public",
+      "defense_verified": "pending",
+      "evidence_url": "https://github.com/nandan503/drywash/blob/main/SECURITY.md",
+      "last_verified": "2026-12-28",
+      "verification_method": "GitHub SECURITY.md check"
+    },
+    {
+      "name": "Apex-Flow CI Pipeline (SAST & Secrets)",
+      "value": "Syntax + Gitleaks + Semgrep workflow configured",
+      "target": "Cold walkthrough of CI gate",
+      "status": "documented",
+      "visibility": "public",
+      "defense_verified": "pending",
+      "evidence_url": "https://github.com/nandan503/Apex-Flow/blob/main/.github/workflows/ci.yml",
+      "last_verified": "2026-12-28",
+      "verification_method": "GitHub Actions YAML check"
+    },
+    {
+      "name": "Apex-Flow Human vs AI Commit History",
+      "value": "24 user commits / 10 bot commits (55 total)",
+      "target": "Clear review ownership on every module",
+      "status": "verified_fact",
+      "visibility": "public",
+      "defense_verified": "pending",
+      "evidence_url": "https://github.com/nandan503/Apex-Flow/commits/main",
+      "last_verified": "2026-12-28",
+      "verification_method": "GitHub contributors API check"
+    },
+    {
+      "name": "Python Error Logger Test Suite",
+      "value": "tests/ (Flask app & scenario unit tests)",
+      "target": "Add 3+ new tests independently",
+      "status": "documented",
+      "visibility": "public",
+      "defense_verified": "pending",
+      "evidence_url": "https://github.com/nandan503/Nandanprince-python/tree/main/tests",
+      "last_verified": "2026-12-28",
+      "verification_method": "GitHub repository tree check"
+    }
+  ],
+  "readiness_gate": {
+    "unlocked": false,
+    "level0_avg": 0.0,
+    "defended_repos": 0,
+    "total_repos": 3,
+    "privacy_checked": false,
+    "blockers": [
+      "Level 0 average is 0% (target >= 80%).",
+      "Cold 2-min defense pending for: DRY WASH, Apex-Flow, Python Error Logger.",
+      "Privacy check pending (confirm drywash/SECURITY.md phone policy & public links)."
+    ]
+  }
+}
