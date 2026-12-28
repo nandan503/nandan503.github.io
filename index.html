@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nandan Kumar — B.Tech CSE (3rd Year), Delhi-NCR. Python backend & web systems, verifiable engineering KPIs, and open learning log." />
+  <title>Nandan Kumar — Portfolio & Verified KPIs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Nandan Kumar</a>
+      <nav aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#kpis">Verified KPIs</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#leadership">Research</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow" id="hero-location">Delhi-NCR, India</p>
+      <h1 id="hero-name">Nandan Kumar</h1>
+      <p class="lead" id="hero-headline">B.Tech CSE (3rd Year) | Python Backend &amp; Web Systems | Delhi-NCR</p>
+      <p class="tagline" id="hero-tagline">Building real-world Python/Flask and web systems while strengthening core fundamentals from scratch.</p>
+      <div class="cta-row" id="hero-ctas"></div>
+      <div class="gate-banner" id="readiness-banner" role="status">
+        Loading verified readiness status...
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Selected Projects &amp; Decisions</h2>
+      <p class="section-note">Each case study documents real decisions from changelogs and repositories. The defense badge tracks whether I have passed a cold 2-minute interview walkthrough.</p>
+      <div class="project-grid" id="project-list"></div>
+    </section>
+
+    <section id="kpis" class="section">
+      <h2>Verified Public KPIs</h2>
+      <p class="section-note">Every metric below links to an external <code>https://</code> artifact. Private study quizzes and reflections remain private.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Current Value</th>
+              <th>Target</th>
+              <th>Defense</th>
+              <th>Evidence</th>
+              <th>Method</th>
+            </tr>
+          </thead>
+          <tbody id="kpi-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <h2>Beginner → Advanced Learning Track</h2>
+      <p class="section-note" id="roadmap-track">Track: Python Backend -&gt; Full-Stack Web -&gt; Security &amp; Reliability</p>
+      <div class="roadmap-grid" id="roadmap-stages"></div>
+      <div class="skills-split">
+        <div class="card">
+          <h3>Working Fundamentals</h3>
+          <ul id="skills-fundamentals"></ul>
+        </div>
+        <div class="card">
+          <h3>Used in Projects (Deepening Defense)</h3>
+          <ul id="skills-projects"></ul>
+        </div>
+      </div>
+      <div class="proof-split">
+        <div class="card">
+          <h3>Verified Certificates</h3>
+          <div id="certificates-list"></div>
+        </div>
+        <div class="card">
+          <h3>Weekly Proof Artifacts</h3>
+          <div id="weekly-proofs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <h2>Research &amp; Leadership</h2>
+      <div class="project-grid" id="research-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong id="footer-name">Nandan Kumar</strong> — <span id="footer-location">Delhi-NCR, India</span></p>
+      <p id="footer-links"></p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
