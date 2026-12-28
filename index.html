@@ -9,15 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="hero-wrap" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grid-overlay" aria-hidden="true"></div>
 
     <header class="nav-bar-wrap">
       <nav class="nav-pill" aria-label="Primary navigation">
-        <a class="nav-brand" href="#top" id="nav-brand">Nandan Kumar</a>
+        <a class="nav-brand" href="#top">
+          <img class="nav-avatar" src="./assets/nandan-avatar.jpg" alt="" width="24" height="24" decoding="async" />
+          <span id="nav-brand">Nandan Kumar</span>
+        </a>
         <div class="nav-links">
           <a href="#projects">Projects</a>
           <a href="#kpis">KPIs</a>
@@ -29,15 +33,28 @@
     </header>
 
     <section class="hero-center">
-      <a class="prep-badge" href="#kpis" id="readiness-badge">
+      <div class="hero-avatar-wrap hero-enter" style="--delay: 0.04s">
+        <div class="hero-avatar-ring" aria-hidden="true"></div>
+        <img
+          class="hero-avatar"
+          src="./assets/nandan-avatar.jpg"
+          alt="Nandan Kumar — B.Tech CSE student"
+          width="84"
+          height="84"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+
+      <a class="prep-badge hero-enter" style="--delay: 0.12s" href="#kpis" id="readiness-badge">
         <span class="prep-dot" aria-hidden="true"></span>
         <span id="readiness-badge-text">Prep Mode &middot; 0/3 repos cold-defended &rarr;</span>
       </a>
 
-      <h1 class="hero-title" id="hero-title">Python Backend,<br />Web Systems &amp; Testing.</h1>
-      <p class="hero-subtitle" id="hero-subtitle">I'm Nandan Kumar, a 3rd-year B.Tech CSE student at Gulzar Group of Institutes, Ludhiana building real web systems and strengthening core fundamentals from scratch.</p>
+      <h1 class="hero-title hero-enter" style="--delay: 0.19s" id="hero-title">Python Backend,<br />Web Systems &amp; Testing.</h1>
+      <p class="hero-subtitle hero-enter" style="--delay: 0.26s" id="hero-subtitle">I'm Nandan Kumar, a 3rd-year B.Tech CSE student at Gulzar Group of Institutes, Ludhiana building real web systems and strengthening core fundamentals from scratch.</p>
 
-      <div class="hero-actions">
+      <div class="hero-actions hero-enter" style="--delay: 0.33s">
         <button class="btn-mono-pill" id="copy-handle-btn" type="button" title="Copy GitHub profile URL">
           <span class="prompt-dollar">$</span>
           <span id="copy-handle-text">github.com/nandan503</span>
@@ -47,7 +64,7 @@
       </div>
     </section>
 
-    <div class="showcase-zone">
+    <div class="showcase-zone hero-enter" style="--delay: 0.40s">
       <div class="tab-bar-wrap">
         <div class="tab-bar" role="tablist" aria-label="Project & KPI showcase" id="showcase-tabs"></div>
       </div>
@@ -67,7 +84,7 @@
   </div>
 
   <main class="container">
-    <section id="projects" class="section">
+    <section id="projects" class="section reveal">
       <div class="section-head">
         <div>
           <h2>Selected Projects &amp; Decisions</h2>
@@ -78,7 +95,7 @@
       <div class="card-grid" id="project-list"></div>
     </section>
 
-    <section id="kpis" class="section">
+    <section id="kpis" class="section reveal">
       <div class="section-head">
         <div>
           <h2>Verified Public KPIs</h2>
@@ -103,7 +120,7 @@
       </div>
     </section>
 
-    <section id="roadmap" class="section">
+    <section id="roadmap" class="section reveal">
       <div class="section-head">
         <div>
           <h2>Beginner &rarr; Advanced Roadmap</h2>
@@ -114,29 +131,29 @@
       <div class="card-grid" id="roadmap-stages"></div>
 
       <div class="split-grid">
-        <div class="card">
+        <div class="card reveal">
           <h3>Working Fundamentals</h3>
           <ul class="bullet-list" id="skills-fundamentals"></ul>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>Used in Projects (Deepening Defense)</h3>
           <ul class="bullet-list" id="skills-projects"></ul>
         </div>
       </div>
 
       <div class="split-grid">
-        <div class="card">
+        <div class="card reveal">
           <h3>Verified Certificates</h3>
           <div id="certificates-list"></div>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>Weekly Proof Artifacts</h3>
           <div id="weekly-proofs-list"></div>
         </div>
       </div>
     </section>
 
-    <section id="research" class="section">
+    <section id="research" class="section reveal">
       <div class="section-head">
         <div>
           <h2>Research &amp; Leadership</h2>
@@ -154,6 +171,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </body>
 </html>
