@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050507" />
-  <meta name="description" content="Nandan Kumar — B.Tech CSE '28, Gulzar Group of Institutes, Ludhiana. Python backend & web systems, verifiable engineering KPIs, and open learning log." />
-  <title>Nandan Kumar — Python Backend, Web Systems &amp; Testing</title>
+  <meta name="description" content="Nandan Kumar — B.Tech CSE student at Gulzar Group of Institutes, Ludhiana. Python, Flask, SQL, React, and testing projects." />
+  <title>Nandan Kumar — Software Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="hero-wrap" id="top">
@@ -23,10 +23,10 @@
           <span id="nav-brand">Nandan Kumar</span>
         </a>
         <div class="nav-links">
-          <a href="#projects">Projects</a>
-          <a href="#kpis">KPIs</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#research">Research</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#stack">Stack</a>
+          <a href="#notes">Notes</a>
         </div>
         <a class="nav-cta" id="nav-github" href="https://github.com/nandan503" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -38,7 +38,7 @@
         <img
           class="hero-avatar"
           src="./assets/nandan-avatar.jpg"
-          alt="Nandan Kumar — B.Tech CSE student"
+          alt="Nandan Kumar"
           width="84"
           height="84"
           decoding="async"
@@ -46,13 +46,13 @@
         />
       </div>
 
-      <a class="prep-badge hero-enter" style="--delay: 0.12s" href="#kpis" id="readiness-badge">
+      <span class="prep-badge hero-enter" style="--delay: 0.12s">
         <span class="prep-dot" aria-hidden="true"></span>
-        <span id="readiness-badge-text">Prep Mode &middot; 0/3 repos cold-defended &rarr;</span>
-      </a>
+        <span>B.Tech CSE '28 &middot; Ludhiana &amp; Delhi-NCR</span>
+      </span>
 
-      <h1 class="hero-title hero-enter" style="--delay: 0.19s" id="hero-title">Python Backend,<br />Web Systems &amp; Testing.</h1>
-      <p class="hero-subtitle hero-enter" style="--delay: 0.26s" id="hero-subtitle">I'm Nandan Kumar, a 3rd-year B.Tech CSE student at Gulzar Group of Institutes, Ludhiana building real web systems and strengthening core fundamentals from scratch.</p>
+      <h1 class="hero-title hero-enter" style="--delay: 0.19s">Python backends,<br />web apps &amp; clean tests.</h1>
+      <p class="hero-subtitle hero-enter" style="--delay: 0.26s" id="hero-subtitle">I'm Nandan Kumar, a 3rd-year Computer Science student at Gulzar Group of Institutes. Last summer I interned at Aeon Market Research in New Delhi, and most of my time goes into Flask, SQL, React, and getting the basics right.</p>
 
       <div class="hero-actions hero-enter" style="--delay: 0.33s">
         <button class="btn-mono-pill" id="copy-handle-btn" type="button" title="Copy GitHub profile URL">
@@ -60,13 +60,13 @@
           <span id="copy-handle-text">github.com/nandan503</span>
           <span class="copy-state" id="copy-state" aria-live="polite">Copy</span>
         </button>
-        <a class="btn-white-primary" href="#kpis">View Verified KPIs &rarr;</a>
+        <a class="btn-white-primary" href="#work">See My Work &rarr;</a>
       </div>
     </section>
 
     <div class="showcase-zone hero-enter" style="--delay: 0.40s">
       <div class="tab-bar-wrap">
-        <div class="tab-bar" role="tablist" aria-label="Project & KPI showcase" id="showcase-tabs"></div>
+        <div class="tab-bar" role="tablist" aria-label="Featured work" id="showcase-tabs"></div>
       </div>
 
       <div class="showcase-window" role="tabpanel" id="showcase-panel">
@@ -77,100 +77,88 @@
           <span class="window-path mono" id="showcase-path">Loading...</span>
         </div>
         <div class="window-body" id="showcase-body">
-          <p class="empty-state">Loading live portfolio data...</p>
+          <p class="empty-state">Loading projects...</p>
         </div>
       </div>
     </div>
   </div>
 
   <main class="container">
-    <section id="projects" class="section reveal">
+    <section id="work" class="section reveal">
       <div class="section-head">
         <div>
-          <h2>Selected Projects &amp; Decisions</h2>
-          <p class="section-note">Each case study documents real decisions from changelogs and repositories. The defense badge tracks whether I have passed a cold 2-minute interview walkthrough.</p>
+          <h2>Selected Work</h2>
+          <p class="section-note">Three projects I built and maintain, along with the main technical trade-offs behind each one.</p>
         </div>
-        <span class="section-meta mono" id="projects-meta">3 active repositories</span>
+        <span class="section-meta mono">github.com/nandan503</span>
       </div>
       <div class="card-grid" id="project-list"></div>
     </section>
 
-    <section id="kpis" class="section reveal">
+    <section id="experience" class="section reveal">
       <div class="section-head">
         <div>
-          <h2>Verified Public KPIs</h2>
-          <p class="section-note">Every metric below links to an external <code>https://</code> artifact. Private study quizzes and reflections remain private.</p>
+          <h2>Experience &amp; Activities</h2>
+          <p class="section-note">Internship, coursework research, and community work outside the editor.</p>
         </div>
-        <span class="section-meta mono" id="kpis-meta">externally linked only</span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th>Current Value</th>
-              <th>Target</th>
-              <th>Defense</th>
-              <th>Evidence</th>
-              <th>Method</th>
-            </tr>
-          </thead>
-          <tbody id="kpi-rows"></tbody>
-        </table>
-      </div>
+      <div class="research-grid" id="experience-list"></div>
     </section>
 
-    <section id="roadmap" class="section reveal">
+    <section id="stack" class="section reveal">
       <div class="section-head">
         <div>
-          <h2>Beginner &rarr; Advanced Roadmap</h2>
-          <p class="section-note" id="roadmap-track">Track: Python Backend &rarr; Full-Stack Web &rarr; Security &amp; Reliability</p>
-        </div>
-        <span class="section-meta mono" id="roadmap-level">Level 0</span>
-      </div>
-      <div class="card-grid" id="roadmap-stages"></div>
-
-      <div class="split-grid">
-        <div class="card reveal">
-          <h3>Working Fundamentals</h3>
-          <ul class="bullet-list" id="skills-fundamentals"></ul>
-        </div>
-        <div class="card reveal">
-          <h3>Used in Projects (Deepening Defense)</h3>
-          <ul class="bullet-list" id="skills-projects"></ul>
+          <h2>Stack &amp; Focus</h2>
+          <p class="section-note">Tools I write with regularly and topics I am currently practicing in depth.</p>
         </div>
       </div>
 
       <div class="split-grid">
         <div class="card reveal">
-          <h3>Verified Certificates</h3>
-          <div id="certificates-list"></div>
+          <h3>Comfortable With</h3>
+          <p>Python, Flask, HTML, CSS, JavaScript, Git, GitHub, SQL basics, and technical writing.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Git</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">REST APIs</span>
+          </div>
         </div>
         <div class="card reveal">
-          <h3>Weekly Proof Artifacts</h3>
-          <div id="weekly-proofs-list"></div>
+          <h3>Going Deeper On</h3>
+          <p>PostgreSQL schema design, pytest automation, React with TypeScript, GitHub Actions CI, and web security (OWASP Top 10, Argon2id, CSRF).</p>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">pytest</span>
+            <span class="tag">React / TS</span>
+            <span class="tag">CI / CD</span>
+            <span class="tag">Semgrep</span>
+            <span class="tag">OWASP</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="research" class="section reveal">
+    <section id="notes" class="section reveal">
       <div class="section-head">
         <div>
-          <h2>Research &amp; Leadership</h2>
-          <p class="section-note">Internship certificate records and coursework/community initiatives.</p>
+          <h2>Code &amp; Engineering Notes</h2>
+          <p class="section-note">Direct links to the changelogs, workflows, tests, and security policies behind my repos.</p>
         </div>
       </div>
-      <div class="research-grid" id="research-list"></div>
+      <div class="links-grid" id="notes-list"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong id="footer-name">Nandan Kumar</strong> &mdash; <span id="footer-location">Ludhiana &amp; Delhi-NCR, India</span></p>
+      <p><strong id="footer-name">Nandan Kumar</strong> &middot; <span id="footer-location">Ludhiana &amp; Delhi-NCR</span></p>
       <p class="footer-links" id="footer-links"></p>
     </div>
   </footer>
 
-  <script src="./app.js?v=3" defer></script>
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>
