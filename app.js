@@ -1,37 +1,6 @@
 (function () {
   "use strict";
 
-  const root = document.documentElement;
-  const toggleBtn = document.getElementById("theme-toggle");
-
-  function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (toggleBtn) {
-      toggleBtn.textContent = theme === "dark" ? "Light" : "Dark";
-    }
-    try {
-      localStorage.setItem("portfolio_theme", theme);
-    } catch (_) {
-      // Ignore storage failures in restricted browsing modes.
-    }
-  }
-
-  try {
-    const saved = localStorage.getItem("portfolio_theme");
-    if (saved === "dark" || saved === "light") {
-      setTheme(saved);
-    }
-  } catch (_) {
-    // Default remains light.
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      setTheme(next);
-    });
-  }
-
   function safeHref(url) {
     return typeof url === "string" && url.startsWith("https://") ? url : "";
   }
@@ -53,40 +22,189 @@
     return a;
   }
 
+  function setupCopyButton(githubUrl) {
+    const btn = document.getElementById("copy-handle-btn");
+    const state = document.getElementById("copy-state");
+    const textNode = document.getElementById("copy-handle-text");
+    const cleanUrl = safeHref(githubUrl) || "https://github.com/nandan503";
+    if (textNode) {
+      textNode.textContent = cleanUrl.replace("https://", "");
+    }
+    if (!btn || !state) return;
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl).then(() => {
+          state.textContent = "Copied";
+          window.setTimeout(() => { state.textContent = "Copy"; }, 1800);
+        }).catch(() => {
+          window.open(cleanUrl, "_blank", "noopener,noreferrer");
+        });
+      } else {
+        window.open(cleanUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+  }
+
+  function renderShowcase(data) {
+    const tabsEl = document.getElementById("showcase-tabs");
+    const pathEl = document.getElementById("showcase-path");
+    const bodyEl = document.getElementById("showcase-body");
+    if (!tabsEl || !pathEl || !bodyEl) return;
+
+    const projects = Array.isArray(data.featured_projects) ? data.featured_projects : [];
+    const metrics = Array.isArray(data.metrics) ? data.metrics.filter((m) => safeHref(m.evidence_url)) : [];
+    const gate = data.readiness_gate || {};
+
+    const items = projects.map((p) => ({
+      id: p.id || p.name,
+      label: p.name === "Python Error Logger" ? "Error Logger" : (p.name || "Project"),
+      path: `${(p.repo_url || "").replace("https://", "")}`,
+      type: "project",
+      payload: p,
+    }));
+
+    items.push({
+      id: "verified-kpis",
+      label: "Verified KPIs",
+      path: "github.com/nandan503 · public evidence index",
+      type: "kpis",
+      payload: metrics,
+    });
+
+    function show(index) {
+      const item = items[index] || items[0];
+      if (!item) {
+        pathEl.textContent = "No items";
+        bodyEl.replaceChildren(el("p", "empty-state", "No projects published yet."));
+        return;
+      }
+
+      Array.from(tabsEl.children).forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      pathEl.textContent = item.path;
+      bodyEl.replaceChildren();
+
+      if (item.type === "project") {
+        const p = item.payload;
+        const left = el("div");
+        left.appendChild(el("div", "showcase-title", `${p.name || ""} — ${p.subtitle || ""}`));
+        left.appendChild(el("p", "showcase-desc", p.summary || ""));
+        const tags = el("div", "tags");
+        (Array.isArray(p.tech_stack) ? p.tech_stack.slice(0, 5) : []).forEach((t) => tags.appendChild(el("span", "tag", t)));
+        left.appendChild(tags);
+
+        const right = el("div", "meta-panel");
+        const defense = p.defense_verified === "verified" ? "Verified" : `Pending (${gate.defended_repos || 0}/${gate.total_repos || 0})`;
+        const rows = [
+          ["Cold Defense", defense],
+          ["Key Decisions", `${Array.isArray(p.decisions) ? p.decisions.length : 0} documented`],
+          ["Repository", "Public on GitHub"],
+        ];
+        rows.forEach(([k, v]) => {
+          const r = el("div", "meta-row");
+          r.appendChild(el("span", "meta-key", k));
+          r.appendChild(el("span", "meta-val mono", v));
+          right.appendChild(r);
+        });
+        if (safeHref(p.repo_url)) {
+          const linkRow = el("div", "meta-row");
+          linkRow.appendChild(el("span", "meta-key", "Source"));
+          linkRow.appendChild(linkEl(p.repo_url, "Open Repo ->", "inline-link mono"));
+          right.appendChild(linkRow);
+        }
+
+        bodyEl.appendChild(left);
+        bodyEl.appendChild(right);
+      } else {
+        const left = el("div");
+        left.appendChild(el("div", "showcase-title", "Verified Engineering Proof Index"));
+        left.appendChild(
+          el("p", "showcase-desc", "Zero fabricated metrics: every public row links to an external GitHub commit, CI workflow, release doc, or test directory. Private learning quizzes remain private.")
+        );
+        const tags = el("div", "tags");
+        [`${metrics.length} public rows`, "https:// verified", "Readiness-gated"].forEach((t) =>
+          tags.appendChild(el("span", "tag", t))
+        );
+        left.appendChild(tags);
+
+        const right = el("div", "meta-panel");
+        [
+          ["Readiness Gate", gate.unlocked ? "Unlocked" : "Locked (Prep Mode)"],
+          ["Repos Defended", `${gate.defended_repos || 0}/${gate.total_repos || 0}`],
+          ["Public Metrics", `${metrics.length} linked`],
+        ].forEach(([k, v]) => {
+          const r = el("div", "meta-row");
+          r.appendChild(el("span", "meta-key", k));
+          r.appendChild(el("span", "meta-val mono", v));
+          right.appendChild(r);
+        });
+
+        bodyEl.appendChild(left);
+        bodyEl.appendChild(right);
+      }
+    }
+
+    tabsEl.replaceChildren();
+    items.forEach((item, idx) => {
+      const btn = el("button", "tab-btn", item.label);
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.addEventListener("click", () => show(idx));
+      tabsEl.appendChild(btn);
+    });
+
+    show(0);
+  }
+
   function render(data) {
     const name = data.official_name || "Nandan Kumar";
-    document.getElementById("hero-name").textContent = name;
-    document.getElementById("footer-name").textContent = name;
-    document.getElementById("hero-headline").textContent = data.headline || "";
-    document.getElementById("hero-tagline").textContent = data.tagline || "";
-
     const contact = data.contact || {};
-    const location = contact.location || "Delhi-NCR, India";
-    document.getElementById("hero-location").textContent = location;
-    document.getElementById("footer-location").textContent = location;
-
-    const ctaRow = document.getElementById("hero-ctas");
-    ctaRow.replaceChildren();
-    if (safeHref(contact.github_url)) {
-      ctaRow.appendChild(linkEl(contact.github_url, "GitHub Profile", "btn btn-primary"));
-    }
-    if (safeHref(contact.linkedin_url)) {
-      ctaRow.appendChild(linkEl(contact.linkedin_url, "LinkedIn", "btn"));
-    }
-    const kpiJump = el("a", "btn", "Verified KPIs");
-    kpiJump.href = "#kpis";
-    ctaRow.appendChild(kpiJump);
-
+    const edu = data.education || {};
     const gate = data.readiness_gate || {};
-    const banner = document.getElementById("readiness-banner");
-    const stateText = gate.unlocked ? "Ready for NCR Applications" : "Prep Mode — Building Verified Fundamentals";
+
+    document.getElementById("nav-brand").textContent = name;
+    document.getElementById("footer-name").textContent = name;
+    document.getElementById("footer-location").textContent = `${edu.college || "Ludhiana"} · ${contact.location || "Delhi-NCR, India"}`;
+
+    const navGh = document.getElementById("nav-github");
+    if (navGh && safeHref(contact.github_url)) {
+      navGh.href = contact.github_url;
+    }
+
+    setupCopyButton(contact.github_url);
+
     const defended = typeof gate.defended_repos === "number" ? gate.defended_repos : 0;
     const total = typeof gate.total_repos === "number" ? gate.total_repos : 0;
-    banner.textContent = `Readiness Status: ${stateText} (${defended}/${total} repos cold-defended).`;
+    const badgeText = document.getElementById("readiness-badge-text");
+    const badgeDot = document.querySelector(".prep-dot");
+    if (badgeText) {
+      badgeText.textContent = gate.unlocked
+        ? `Ready for Applications · ${defended}/${total} repos cold-defended ->`
+        : `Prep Mode · ${defended}/${total} repos cold-defended ->`;
+    }
+    if (badgeDot) {
+      badgeDot.classList.toggle("unlocked", Boolean(gate.unlocked));
+    }
+
+    const subtitleEl = document.getElementById("hero-subtitle");
+    if (subtitleEl) {
+      subtitleEl.textContent = `I'm ${name}, a ${edu.year || "3rd-year"} ${edu.degree || "B.Tech CSE"} student at ${edu.college || "Gulzar Group of Institutes, Ludhiana"} building real web systems and strengthening core fundamentals from scratch.`;
+    }
+
+    renderShowcase(data);
+
+    const projects = Array.isArray(data.featured_projects) ? data.featured_projects : [];
+    const projectsMeta = document.getElementById("projects-meta");
+    if (projectsMeta) {
+      projectsMeta.textContent = `${projects.length} active repositories · honest status`;
+    }
 
     const projectList = document.getElementById("project-list");
     projectList.replaceChildren();
-    const projects = Array.isArray(data.featured_projects) ? data.featured_projects : [];
     if (!projects.length) {
       projectList.appendChild(el("p", "empty-state", "No projects published yet."));
     } else {
@@ -101,7 +219,7 @@
         card.appendChild(el("p", "", p.summary || ""));
 
         if (Array.isArray(p.decisions) && p.decisions.length) {
-          const ul = el("ul");
+          const ul = el("ul", "bullet-list");
           p.decisions.forEach((d) => ul.appendChild(el("li", "", d)));
           card.appendChild(ul);
         }
@@ -113,16 +231,21 @@
         }
 
         const links = el("div", "card-links");
-        if (safeHref(p.repo_url)) links.appendChild(linkEl(p.repo_url, "Repository"));
+        if (safeHref(p.repo_url)) links.appendChild(linkEl(p.repo_url, "Repository ->"));
         if (safeHref(p.changelog_url)) links.appendChild(linkEl(p.changelog_url, "Decisions / CI"));
         if (links.childNodes.length) card.appendChild(links);
         projectList.appendChild(card);
       });
     }
 
+    const metrics = Array.isArray(data.metrics) ? data.metrics.filter((m) => safeHref(m.evidence_url)) : [];
+    const kpisMeta = document.getElementById("kpis-meta");
+    if (kpisMeta) {
+      kpisMeta.textContent = `${metrics.length} linked artifacts · zero fabricated metrics`;
+    }
+
     const kpiRows = document.getElementById("kpi-rows");
     kpiRows.replaceChildren();
-    const metrics = Array.isArray(data.metrics) ? data.metrics.filter((m) => safeHref(m.evidence_url)) : [];
     if (!metrics.length) {
       const tr = el("tr");
       const td = el("td", "empty-state", "No externally verified metrics published yet.");
@@ -140,7 +263,7 @@
         defenseTd.appendChild(el("span", `badge badge-${defense}`, defense));
         tr.appendChild(defenseTd);
         const evTd = el("td");
-        evTd.appendChild(linkEl(m.evidence_url, "Verify"));
+        evTd.appendChild(linkEl(m.evidence_url, "Verify ->", "inline-link"));
         tr.appendChild(evTd);
         tr.appendChild(el("td", "", m.verification_method || ""));
         kpiRows.appendChild(tr);
@@ -148,21 +271,20 @@
     }
 
     const roadmap = data.roadmap || {};
-    document.getElementById("roadmap-track").textContent =
-      `Track: ${roadmap.track || "Python Backend -> Full-Stack Web"} | Current: ${roadmap.current_level || "Level 0"}`;
+    document.getElementById("roadmap-track").textContent = `Track: ${roadmap.track || "Python Backend -> Full-Stack Web"}`;
+    document.getElementById("roadmap-level").textContent = roadmap.current_level || "Level 0";
 
     const stagesWrap = document.getElementById("roadmap-stages");
     stagesWrap.replaceChildren();
-    const stages = Array.isArray(roadmap.stages) ? roadmap.stages : [];
-    stages.forEach((s) => {
+    (Array.isArray(roadmap.stages) ? roadmap.stages : []).forEach((s) => {
       const card = el("article", "card");
       card.appendChild(el("h3", "", `${s.level || ""} — ${s.label || ""}`));
-      const ul = el("ul");
+      const ul = el("ul", "bullet-list");
       (Array.isArray(s.topics) ? s.topics : []).forEach((t) => ul.appendChild(el("li", "", t)));
       card.appendChild(ul);
       if (safeHref(s.roadmap_url)) {
         const links = el("div", "card-links");
-        links.appendChild(linkEl(s.roadmap_url, "Open roadmap.sh"));
+        links.appendChild(linkEl(s.roadmap_url, "Open roadmap.sh ->"));
         card.appendChild(links);
       }
       stagesWrap.appendChild(card);
@@ -172,8 +294,7 @@
     const fillList = (id, items, fallback) => {
       const target = document.getElementById(id);
       target.replaceChildren();
-      const arr = Array.isArray(items) && items.length ? items : [fallback];
-      arr.forEach((item) => target.appendChild(el("li", "", item)));
+      (Array.isArray(items) && items.length ? items : [fallback]).forEach((item) => target.appendChild(el("li", "", item)));
     };
     fillList("skills-fundamentals", skills.working_fundamentals, "Calibrating baseline.");
     fillList("skills-projects", skills.used_in_projects, "None listed yet.");
@@ -186,10 +307,10 @@
         box.appendChild(el("p", "empty-state", emptyText));
         return;
       }
-      const ul = el("ul");
+      const ul = el("ul", "bullet-list");
       valid.forEach((item) => {
         const li = el("li");
-        li.appendChild(linkEl(item.evidence_url, item.title || item.name || "Proof link"));
+        li.appendChild(linkEl(item.evidence_url, item.title || item.name || "Proof link", "inline-link"));
         if (item.issuer || item.date) {
           li.appendChild(document.createTextNode(` — ${item.issuer || item.date}`));
         }
@@ -197,7 +318,7 @@
       });
       box.appendChild(ul);
     };
-    renderProofList("certificates-list", data.certificates, "No external certificates completed yet — open-program track starts after baseline.");
+    renderProofList("certificates-list", data.certificates, "No external certificates completed yet — LinkedIn Learning Level 0 path is queued.");
     renderProofList("weekly-proofs-list", data.weekly_proofs, "Weekly proof commits and public Gists will appear here starting Week 1.");
 
     const researchList = document.getElementById("research-list");
@@ -217,13 +338,8 @@
 
     const footerLinks = document.getElementById("footer-links");
     footerLinks.replaceChildren();
-    const items = [];
-    if (safeHref(contact.github_url)) items.push(linkEl(contact.github_url, "GitHub"));
-    if (safeHref(contact.linkedin_url)) items.push(linkEl(contact.linkedin_url, "LinkedIn"));
-    items.forEach((node, idx) => {
-      if (idx > 0) footerLinks.appendChild(document.createTextNode(" · "));
-      footerLinks.appendChild(node);
-    });
+    if (safeHref(contact.github_url)) footerLinks.appendChild(linkEl(contact.github_url, "GitHub"));
+    if (safeHref(contact.linkedin_url)) footerLinks.appendChild(linkEl(contact.linkedin_url, "LinkedIn"));
   }
 
   fetch("./data/portfolio.json", { cache: "no-store" })
@@ -233,9 +349,9 @@
     })
     .then(render)
     .catch(() => {
-      const banner = document.getElementById("readiness-banner");
-      if (banner) {
-        banner.textContent = "Portfolio data could not be loaded. Run via HTTP server or GitHub Pages.";
+      const bodyEl = document.getElementById("showcase-body");
+      if (bodyEl) {
+        bodyEl.replaceChildren(el("p", "empty-state", "Portfolio data could not be loaded. Serve via HTTP or GitHub Pages."));
       }
     });
 })();
