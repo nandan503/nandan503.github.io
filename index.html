@@ -1,47 +1,91 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Nandan Kumar — B.Tech CSE (3rd Year), Delhi-NCR. Python backend & web systems, verifiable engineering KPIs, and open learning log." />
-  <title>Nandan Kumar — Portfolio & Verified KPIs</title>
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Nandan Kumar — B.Tech CSE '28, Gulzar Group of Institutes, Ludhiana. Python backend & web systems, verifiable engineering KPIs, and open learning log." />
+  <title>Nandan Kumar — Python Backend, Web Systems &amp; Testing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">Nandan Kumar</a>
-      <nav aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#kpis">Verified KPIs</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#leadership">Research</a>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
-      </nav>
-    </div>
-  </header>
+  <div class="hero-wrap" id="top">
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <p class="eyebrow" id="hero-location">Delhi-NCR, India</p>
-      <h1 id="hero-name">Nandan Kumar</h1>
-      <p class="lead" id="hero-headline">B.Tech CSE (3rd Year) | Python Backend &amp; Web Systems | Delhi-NCR</p>
-      <p class="tagline" id="hero-tagline">Building real-world Python/Flask and web systems while strengthening core fundamentals from scratch.</p>
-      <div class="cta-row" id="hero-ctas"></div>
-      <div class="gate-banner" id="readiness-banner" role="status">
-        Loading verified readiness status...
+    <header class="nav-bar-wrap">
+      <nav class="nav-pill" aria-label="Primary navigation">
+        <a class="nav-brand" href="#top" id="nav-brand">Nandan Kumar</a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#kpis">KPIs</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#research">Research</a>
+        </div>
+        <a class="nav-cta" id="nav-github" href="https://github.com/nandan503" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero-center">
+      <a class="prep-badge" href="#kpis" id="readiness-badge">
+        <span class="prep-dot" aria-hidden="true"></span>
+        <span id="readiness-badge-text">Prep Mode &middot; 0/3 repos cold-defended &rarr;</span>
+      </a>
+
+      <h1 class="hero-title" id="hero-title">Python Backend, Web Systems<br />&amp; Testing.</h1>
+      <p class="hero-subtitle" id="hero-subtitle">I'm Nandan Kumar, a 3rd-year B.Tech CSE student at Gulzar Group of Institutes, Ludhiana building real web systems and strengthening core fundamentals from scratch.</p>
+
+      <div class="hero-actions">
+        <button class="btn-mono-pill" id="copy-handle-btn" type="button" title="Copy GitHub profile URL">
+          <span class="prompt-dollar">$</span>
+          <span id="copy-handle-text">github.com/nandan503</span>
+          <span class="copy-state" id="copy-state" aria-live="polite">Copy</span>
+        </button>
+        <a class="btn-white-primary" href="#kpis">View Verified KPIs &rarr;</a>
       </div>
     </section>
 
+    <div class="showcase-zone">
+      <div class="tab-bar-wrap">
+        <div class="tab-bar" role="tablist" aria-label="Project & KPI showcase" id="showcase-tabs"></div>
+      </div>
+
+      <div class="showcase-window" role="tabpanel" id="showcase-panel">
+        <div class="window-chrome">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="window-path mono" id="showcase-path">Loading...</span>
+        </div>
+        <div class="window-body" id="showcase-body">
+          <p class="empty-state">Loading live portfolio data...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
     <section id="projects" class="section">
-      <h2>Selected Projects &amp; Decisions</h2>
-      <p class="section-note">Each case study documents real decisions from changelogs and repositories. The defense badge tracks whether I have passed a cold 2-minute interview walkthrough.</p>
-      <div class="project-grid" id="project-list"></div>
+      <div class="section-head">
+        <div>
+          <h2>Selected Projects &amp; Decisions</h2>
+          <p class="section-note">Each case study documents real decisions from changelogs and repositories. The defense badge tracks whether I have passed a cold 2-minute interview walkthrough.</p>
+        </div>
+        <span class="section-meta mono" id="projects-meta">3 active repositories</span>
+      </div>
+      <div class="card-grid" id="project-list"></div>
     </section>
 
     <section id="kpis" class="section">
-      <h2>Verified Public KPIs</h2>
-      <p class="section-note">Every metric below links to an external <code>https://</code> artifact. Private study quizzes and reflections remain private.</p>
+      <div class="section-head">
+        <div>
+          <h2>Verified Public KPIs</h2>
+          <p class="section-note">Every metric below links to an external <code>https://</code> artifact. Private study quizzes and reflections remain private.</p>
+        </div>
+        <span class="section-meta mono" id="kpis-meta">externally linked only</span>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -60,20 +104,27 @@
     </section>
 
     <section id="roadmap" class="section">
-      <h2>Beginner → Advanced Learning Track</h2>
-      <p class="section-note" id="roadmap-track">Track: Python Backend -&gt; Full-Stack Web -&gt; Security &amp; Reliability</p>
-      <div class="roadmap-grid" id="roadmap-stages"></div>
-      <div class="skills-split">
+      <div class="section-head">
+        <div>
+          <h2>Beginner &rarr; Advanced Roadmap</h2>
+          <p class="section-note" id="roadmap-track">Track: Python Backend &rarr; Full-Stack Web &rarr; Security &amp; Reliability</p>
+        </div>
+        <span class="section-meta mono" id="roadmap-level">Level 0</span>
+      </div>
+      <div class="card-grid" id="roadmap-stages"></div>
+
+      <div class="split-grid">
         <div class="card">
           <h3>Working Fundamentals</h3>
-          <ul id="skills-fundamentals"></ul>
+          <ul class="bullet-list" id="skills-fundamentals"></ul>
         </div>
         <div class="card">
           <h3>Used in Projects (Deepening Defense)</h3>
-          <ul id="skills-projects"></ul>
+          <ul class="bullet-list" id="skills-projects"></ul>
         </div>
       </div>
-      <div class="proof-split">
+
+      <div class="split-grid">
         <div class="card">
           <h3>Verified Certificates</h3>
           <div id="certificates-list"></div>
@@ -85,16 +136,21 @@
       </div>
     </section>
 
-    <section id="leadership" class="section">
-      <h2>Research &amp; Leadership</h2>
-      <div class="project-grid" id="research-list"></div>
+    <section id="research" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Research &amp; Leadership</h2>
+          <p class="section-note">Internship certificate records and coursework/community initiatives.</p>
+        </div>
+      </div>
+      <div class="research-grid" id="research-list"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong id="footer-name">Nandan Kumar</strong> — <span id="footer-location">Delhi-NCR, India</span></p>
-      <p id="footer-links"></p>
+      <p><strong id="footer-name">Nandan Kumar</strong> &mdash; <span id="footer-location">Ludhiana &amp; Delhi-NCR, India</span></p>
+      <p class="footer-links" id="footer-links"></p>
     </div>
   </footer>
 
