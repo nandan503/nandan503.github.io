@@ -1,0 +1,241 @@
+(function () {
+  "use strict";
+
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    if (toggleBtn) {
+      toggleBtn.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    try {
+      localStorage.setItem("portfolio_theme", theme);
+    } catch (_) {
+      // Ignore storage failures in restricted browsing modes.
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem("portfolio_theme");
+    if (saved === "dark" || saved === "light") {
+      setTheme(saved);
+    }
+  } catch (_) {
+    // Default remains light.
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+  }
+
+  function safeHref(url) {
+    return typeof url === "string" && url.startsWith("https://") ? url : "";
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function linkEl(href, label, className) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    if (className) a.className = className;
+    return a;
+  }
+
+  function render(data) {
+    const name = data.official_name || "Nandan Kumar";
+    document.getElementById("hero-name").textContent = name;
+    document.getElementById("footer-name").textContent = name;
+    document.getElementById("hero-headline").textContent = data.headline || "";
+    document.getElementById("hero-tagline").textContent = data.tagline || "";
+
+    const contact = data.contact || {};
+    const location = contact.location || "Delhi-NCR, India";
+    document.getElementById("hero-location").textContent = location;
+    document.getElementById("footer-location").textContent = location;
+
+    const ctaRow = document.getElementById("hero-ctas");
+    ctaRow.replaceChildren();
+    if (safeHref(contact.github_url)) {
+      ctaRow.appendChild(linkEl(contact.github_url, "GitHub Profile", "btn btn-primary"));
+    }
+    if (safeHref(contact.linkedin_url)) {
+      ctaRow.appendChild(linkEl(contact.linkedin_url, "LinkedIn", "btn"));
+    }
+    const kpiJump = el("a", "btn", "Verified KPIs");
+    kpiJump.href = "#kpis";
+    ctaRow.appendChild(kpiJump);
+
+    const gate = data.readiness_gate || {};
+    const banner = document.getElementById("readiness-banner");
+    const stateText = gate.unlocked ? "Ready for NCR Applications" : "Prep Mode — Building Verified Fundamentals";
+    const defended = typeof gate.defended_repos === "number" ? gate.defended_repos : 0;
+    const total = typeof gate.total_repos === "number" ? gate.total_repos : 0;
+    banner.textContent = `Readiness Status: ${stateText} (${defended}/${total} repos cold-defended).`;
+
+    const projectList = document.getElementById("project-list");
+    projectList.replaceChildren();
+    const projects = Array.isArray(data.featured_projects) ? data.featured_projects : [];
+    if (!projects.length) {
+      projectList.appendChild(el("p", "empty-state", "No projects published yet."));
+    } else {
+      projects.forEach((p) => {
+        const card = el("article", "card");
+        const head = el("div", "card-head");
+        head.appendChild(el("h3", "", p.name || "Project"));
+        const defense = p.defense_verified === "verified" ? "verified" : "pending";
+        head.appendChild(el("span", `badge badge-${defense}`, `Defense: ${defense}`));
+        card.appendChild(head);
+        card.appendChild(el("p", "subtitle", p.subtitle || ""));
+        card.appendChild(el("p", "", p.summary || ""));
+
+        if (Array.isArray(p.decisions) && p.decisions.length) {
+          const ul = el("ul");
+          p.decisions.forEach((d) => ul.appendChild(el("li", "", d)));
+          card.appendChild(ul);
+        }
+
+        if (Array.isArray(p.tech_stack) && p.tech_stack.length) {
+          const tags = el("div", "tags");
+          p.tech_stack.forEach((t) => tags.appendChild(el("span", "tag", t)));
+          card.appendChild(tags);
+        }
+
+        const links = el("div", "card-links");
+        if (safeHref(p.repo_url)) links.appendChild(linkEl(p.repo_url, "Repository"));
+        if (safeHref(p.changelog_url)) links.appendChild(linkEl(p.changelog_url, "Decisions / CI"));
+        if (links.childNodes.length) card.appendChild(links);
+        projectList.appendChild(card);
+      });
+    }
+
+    const kpiRows = document.getElementById("kpi-rows");
+    kpiRows.replaceChildren();
+    const metrics = Array.isArray(data.metrics) ? data.metrics.filter((m) => safeHref(m.evidence_url)) : [];
+    if (!metrics.length) {
+      const tr = el("tr");
+      const td = el("td", "empty-state", "No externally verified metrics published yet.");
+      td.colSpan = 6;
+      tr.appendChild(td);
+      kpiRows.appendChild(tr);
+    } else {
+      metrics.forEach((m) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", "", m.name || ""));
+        tr.appendChild(el("td", "", m.value || ""));
+        tr.appendChild(el("td", "", m.target || ""));
+        const defenseTd = el("td");
+        const defense = m.defense_verified === "verified" ? "verified" : "pending";
+        defenseTd.appendChild(el("span", `badge badge-${defense}`, defense));
+        tr.appendChild(defenseTd);
+        const evTd = el("td");
+        evTd.appendChild(linkEl(m.evidence_url, "Verify"));
+        tr.appendChild(evTd);
+        tr.appendChild(el("td", "", m.verification_method || ""));
+        kpiRows.appendChild(tr);
+      });
+    }
+
+    const roadmap = data.roadmap || {};
+    document.getElementById("roadmap-track").textContent =
+      `Track: ${roadmap.track || "Python Backend -> Full-Stack Web"} | Current: ${roadmap.current_level || "Level 0"}`;
+
+    const stagesWrap = document.getElementById("roadmap-stages");
+    stagesWrap.replaceChildren();
+    const stages = Array.isArray(roadmap.stages) ? roadmap.stages : [];
+    stages.forEach((s) => {
+      const card = el("article", "card");
+      card.appendChild(el("h3", "", `${s.level || ""} — ${s.label || ""}`));
+      const ul = el("ul");
+      (Array.isArray(s.topics) ? s.topics : []).forEach((t) => ul.appendChild(el("li", "", t)));
+      card.appendChild(ul);
+      if (safeHref(s.roadmap_url)) {
+        const links = el("div", "card-links");
+        links.appendChild(linkEl(s.roadmap_url, "Open roadmap.sh"));
+        card.appendChild(links);
+      }
+      stagesWrap.appendChild(card);
+    });
+
+    const skills = data.skills || {};
+    const fillList = (id, items, fallback) => {
+      const target = document.getElementById(id);
+      target.replaceChildren();
+      const arr = Array.isArray(items) && items.length ? items : [fallback];
+      arr.forEach((item) => target.appendChild(el("li", "", item)));
+    };
+    fillList("skills-fundamentals", skills.working_fundamentals, "Calibrating baseline.");
+    fillList("skills-projects", skills.used_in_projects, "None listed yet.");
+
+    const renderProofList = (id, items, emptyText) => {
+      const box = document.getElementById(id);
+      box.replaceChildren();
+      const valid = Array.isArray(items) ? items.filter((item) => safeHref(item.evidence_url)) : [];
+      if (!valid.length) {
+        box.appendChild(el("p", "empty-state", emptyText));
+        return;
+      }
+      const ul = el("ul");
+      valid.forEach((item) => {
+        const li = el("li");
+        li.appendChild(linkEl(item.evidence_url, item.title || item.name || "Proof link"));
+        if (item.issuer || item.date) {
+          li.appendChild(document.createTextNode(` — ${item.issuer || item.date}`));
+        }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    };
+    renderProofList("certificates-list", data.certificates, "No external certificates completed yet — open-program track starts after baseline.");
+    renderProofList("weekly-proofs-list", data.weekly_proofs, "Weekly proof commits and public Gists will appear here starting Week 1.");
+
+    const researchList = document.getElementById("research-list");
+    researchList.replaceChildren();
+    const research = Array.isArray(data.research_and_leadership) ? data.research_and_leadership : [];
+    if (!research.length) {
+      researchList.appendChild(el("p", "empty-state", "No verified research or leadership entries yet."));
+    } else {
+      research.forEach((r) => {
+        const card = el("article", "card");
+        card.appendChild(el("h3", "", r.title || ""));
+        card.appendChild(el("p", "subtitle", `${r.role || ""} · ${r.status || ""}`));
+        card.appendChild(el("p", "", r.summary || ""));
+        researchList.appendChild(card);
+      });
+    }
+
+    const footerLinks = document.getElementById("footer-links");
+    footerLinks.replaceChildren();
+    const items = [];
+    if (safeHref(contact.github_url)) items.push(linkEl(contact.github_url, "GitHub"));
+    if (safeHref(contact.linkedin_url)) items.push(linkEl(contact.linkedin_url, "LinkedIn"));
+    items.forEach((node, idx) => {
+      if (idx > 0) footerLinks.appendChild(document.createTextNode(" · "));
+      footerLinks.appendChild(node);
+    });
+  }
+
+  fetch("./data/portfolio.json", { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(render)
+    .catch(() => {
+      const banner = document.getElementById("readiness-banner");
+      if (banner) {
+        banner.textContent = "Portfolio data could not be loaded. Run via HTTP server or GitHub Pages.";
+      }
+    });
+})();
